@@ -1,0 +1,83 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+>
+    <Dialog
+        id="dlgCreateNTC"
+        title="{i18n>createNhomTieuChi}"
+        contentWidth="600px"
+    >
+        <VBox class="sapUiSmallMarginTOp">
+            <layout:Grid
+                defaultSpan="L6 M6 S6"
+                vSpacing="1"
+            >
+                <layout:content>
+                    <Label
+                        text="{i18n>nhomTieuChi}"
+                        required="true"
+                    />
+                    <Select
+                        id="selNhomTC"
+                        selectedKey="{nhomTC>/Manhomtc}"
+                        items="{nhomTCList>/items}"
+                        change="onNhomTCChange"
+                    >
+                        <core:Item
+                            key="{nhomTCList>Manhomtc}"
+                            text="{nhomTCList>Nhomtc}"
+                        />
+                    </Select>
+
+                    <Label
+                        text="{i18n>tytrong}"
+                        visible="{= ${nhomTC>IsEdit}}"
+                        required="true"
+                    />
+                    <Input
+                        id="inputTyTrong"
+                        required="true"
+                        visible="{=${nhomTc>/IsEdit}}"
+                        fieldGroupIds="validate"
+                        valueStateText="i18n>notEmpty"
+                        value="{path:'nhomTC>/TytrongTxt',type:'sap.ui.model.type.String',constraints:{
+            minLength:1}}"
+                        maxLength="6"
+                        liveChange="changInput"
+                    />
+                    <Label
+                        text="{i18n>loaiNhomTC}"
+                        required="true"
+                    />
+                    <Text
+                        text="{parts:[{path:'nhomTC>/FolderType'}], formatter:'.getFolderTypeText'}"
+                    />
+                </layout:content>
+            </layout:Grid>
+            <layout:Grid>
+                <layout:content>
+                    <Label
+                        text="{i18n>note}"
+                        required="true"
+                    />
+                    <Input value="{nhomTC>/Dvdm}" />
+                </layout:content>
+            </layout:Grid>
+        </VBox>
+        <beginButton>
+            <Button
+                text="{i18n>luu}"
+                type="Emphasized"
+                press="onSaveNTc"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="{i18n>close}"
+                press="onCloseNTCDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

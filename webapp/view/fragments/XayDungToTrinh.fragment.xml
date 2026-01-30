@@ -1,0 +1,91 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:u="sap.ui.unified"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+>
+    <Panel>
+        <HBox
+            justifyContent="SpaceBetween"
+            alignContent="Center"
+        >
+            <Title text="{i18n>RFP}" />
+            <Button
+                text="{i18n>toTrinh}"
+                type="Emphasized"
+                press="downloadToTrinh"
+            />
+        </HBox>
+        <TextArea
+            id="RIF"
+            placeholder="Nhập nội dung"
+            width="100%"
+            height="100px"
+            value="{toTrinh>/CCRFI}"
+            fieldGroupIds="sp2"
+        />
+        <Title
+            text="{i18n>CanCuKhca}"
+            class="samUiSmallMarginTop"
+        />
+        <TextArea
+            id="CanCuKhac"
+            placeholder="Nhập nội dung"
+            width="100%"
+            height="100px"
+            value="{toTrinh>/CCKhac}"
+            fieldGroupIds="sp2"
+        />
+        <table:Table
+            rows="{toTrinh>/rowsƒ}"
+            selectionMode="None"
+            visibleRowCount="4"
+            class="sapUiSmallMarginTop"
+        >
+            <table:extension>
+                <OverflowToolbar>
+                    <Title text="{i18n>trinhTuDanhGiaNCC}" />
+                </OverflowToolbar>
+            </table:extension>
+            <table:columns>
+                <table:Column width="6rem">
+                    <Label text="Bước" />
+                    <table:template>
+                        <Text text="{toTrinh>steps}" />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Nội dung" />
+                    <table:template>
+                        <VBox>
+                            <Text
+                                text="{toTrinh>content}"
+                                visible="{toTrinh>text}"
+                            />
+                            <Input
+                                fieldGroupIds="sp2"
+                                value="{toTrinh>content}"
+                                visible="{toTrinh>input}"
+                            />
+                        </VBox>
+                    </table:template>
+                </table:Column>
+            </table:columns>
+        </table:Table>
+        <HBox
+            justifyContent="End"
+            class="sapUiTinyMarginEnd"
+        >
+            <Button
+                text="Luư"
+                type="Ghost"
+                press="saveToTrinh"
+            />
+        </HBox>
+    </Panel>
+</core:FragmentDefinition>

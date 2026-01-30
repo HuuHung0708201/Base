@@ -1,0 +1,107 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Dialog
+        id="NCCKhac"
+        title="{i18n>NCCKhac}"
+    >
+        <content>
+            <Panel>
+                <Label
+                    text="Tìm kiếm nha cup cấp khác"
+                    design="Bold"
+                />
+                <SearchField
+                    id="searchNCC"
+                    placeholder="Tìm kiếm nhà cung cấp"
+                    value="{DSNCCKhac>/value}"
+                    search="onSearchNCC"
+                />
+                <Label
+                    text="{i18n>danhsachNCC}"
+                    design="Bold"
+                />
+                <Table
+                    id="dialogDSNCCGoiY"
+                    items="{DSNCCKhac>/rows}"
+                    mode="MultiSelect"
+                    selectionChange="SelectNCCKhac"
+                >
+                    <noData>
+                        <IllustratedMessage />
+                    </noData>
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>maNCC}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="{i18n>NCC}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="{i18n>DanhGiaSauMua}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="{i18n>daMua}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="{i18n>diaChi}" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Link text="{DSNCCKhac>Mancc}" />
+                            </cells>
+                            <cells>
+                                <Text text="{DSNCCKhac>Tenncc}" />
+                            </cells>
+                            <cells>
+                                <Text text="{DSNCCKhac>Diemnl}" />
+                            </cells>
+                            <cells>
+                                <HBox
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                >
+                                    <Text
+                                        text="{DSNCCKhac>Danhgia}"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <core:Icon
+                                        src="sap-icon://favorite"
+                                        color="#FFA500"
+                                    />
+                                </HBox>
+                            </cells>
+                            <cells>
+                                <Text text="{DSNCCKhac>Solanmua}" />
+                            </cells>
+                            <cells>
+                                <Text text="{DSNCCKhac>Diachincc}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </content>
+        <beginButton>
+            <Button
+                id="buttonDailogSaveNCC"
+                text="Lưu"
+                type="Emphasized"
+                press="addNewNCC"
+                enabled="false"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Huỷ"
+                press="onCloseDailogChonNCC"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

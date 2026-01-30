@@ -1,0 +1,81 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+>
+    <Dialog
+        id="guiBaoGiaNCC"
+        title="{i18n>guiBaoGiaChoNCC}"
+        contentWidth="1000px"
+    >
+        <content>
+            <Panel>
+                <HBox justifyContent="Start">
+                    <VBox width="500px">
+                        <Title text="{i18n>ThoiGianBaoGia}" />
+                        <Label
+                            text="{i18n>ThoiGianBatDauNhanBaoGia"
+                            design="Bold"
+                            class="sapUiSmallMarginTop"
+                        />
+                        <DateTimePicker
+                            valueFormat="yyyy-MM_dd'T'HH:mm:ss"
+                            displayFormat="dd.MM.yyyy HH:mm:ss"
+                            fieldGroupIds="fieldGroupIdsGBGNCC"
+                            id="BDBaoGia"
+                            required="true"
+                            class="sapUiSmallMarginBottom"
+                            valueStateText="{i18n>invalidDate}"
+                            value="{'GuiNCC>/date/startDate'}"
+                            change=".onChangeDate"
+                            placeholder="Chọn thời gian bắt đầu nhận báo giá"
+                        />
+                        <Label
+                            text="{i18n>ThoiGianKetThucNhanBaoGia"
+                            design="Bold"
+                            class="sapUiSmallMarginTop"
+                        />
+                        <DateTimePicker
+                            valueFormat="yyyy-MM_dd'T'HH:mm:ss"
+                            displayFormat="dd.MM.yyyy HH:mm:ss"
+                            fieldGroupIds="fieldGroupIdsGBGNCC"
+                            id="KTBaoGia"
+                            required="true"
+                            class="sapUiSmallMarginBottom"
+                            valueStateText="{i18n>invalidDate}"
+                            value="{'GuiNCC>/date/endDate'}"
+                            change=".onChangeDate"
+                            placeholder="Chọn thời gian kết thúc nhận báo giá"
+                        />
+                    </VBox>
+                </HBox>
+                <Title text="Nội dung yêu cầu nộp hồ sơ báo giá cho NCC" />
+                <layout:VerticalLayout width="100%">
+                    <TextArea
+                        required="true"
+                        fieldGroupIds="fieldGroupIdsGBGNCC"
+                        id="textEditorGuiNCC"
+                        width="100%"
+                        height="500px"
+                        value="{valueRichTextEditor>/value}"
+                        liveChange="liveChangeArea"
+                    />
+                </layout:VerticalLayout>
+            </Panel>
+        </content>
+        <beginButton>
+            <Button
+                text="{i18n>gui}"
+                type="Emphasized"
+                press="guiBaoGiaNCC"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="{i18n>huy}"
+                press="onCloseDialogGuiBaoGiaNCC"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

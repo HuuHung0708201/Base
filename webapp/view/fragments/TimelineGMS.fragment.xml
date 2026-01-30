@@ -1,0 +1,190 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:u="sap.m.upload"
+>
+    <Panel>
+        <Title text="{i18n>thongTinDacDiemGoiMuaSam}" />
+        <HBox
+            justifyContent="SpaceBetween"
+            alignItems="Center"
+            width="100%"
+            class="sapUiSmallMargin"
+        >
+            <VBox width="25%">
+                <Label
+                    text="{i18n>chonHinhThucMuaSam}"
+                    required="true"
+                />
+                <Label
+                    text="{parts:[{path:'GoiMS>/HEADER/Htms'},{value:'HTMS'}],formatter:'.getStatusText'}"
+                />
+            </VBox>
+            <VBox width="25%">
+                <Label
+                    text="{i18n>hinhThucMoHoSoChaoGia}"
+                    required="true"
+                />
+                <Label
+                    text="{parts:[{path:'GoiMS>/HEADER/hscg'},{value:'HSCG'}],formatter:'.getStatusText'}"
+                />
+            </VBox>
+            <VBox width="25%">
+                <Label
+                    text="{i18n>phuongThucMuaSam}"
+                    required="true"
+                />
+                <Label
+                    text="{parts:[{path:'GoiMS>/HEADER/Ptms'},{value:'PTMS'}],formatter:'.getStatusText'}"
+                />
+            </VBox>
+        </HBox>
+        <Title text="Thông tin TimeLine" />
+        <Panel width="100%">
+            <VBox width="customVBoxSpacing">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    width="100%"
+                >
+                    <VBox width="40%">
+                        <Label
+                            text="{i18n>dauViecThucHien}"
+                            required="true"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label
+                            text="Thời gian bắt đầu"
+                            required="true"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label
+                            text="Thời gian kết thúc"
+                            required="true"
+                        />
+                    </VBox>
+                </HBox>
+                <HBox
+                    justifyContent="SpaceBetween"
+                    width="100%"
+                >
+                    <VBox width="40%">
+                        <Label
+                            text="Xây dựng gói mua sắm"
+                            design="Bold"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_StartDate1}" />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_EndDate1}" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox width="customVBoxSpacing">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    width="100%"
+                >
+                    <VBox width="40%">
+                        <Label
+                            text="Chấm điểm và đàm phám"
+                            width="100%"
+                            design="Bold"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_StartDate2}" />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_EndDate2}" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox width="customVBoxSpacing">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    width="100%"
+                >
+                    <VBox width="40%">
+                        <Label
+                            text="Lựa chọn NCC"
+                            width="100%"
+                            design="Bold"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_StartDate3}" />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_EndDate3}" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox width="customVBoxSpacing">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    width="100%"
+                >
+                    <VBox width="40%">
+                        <Label
+                            text="Hợp đồng"
+                            width="100%"
+                            design="Bold"
+                        />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_StartDate4}" />
+                    </VBox>
+                    <VBox width="20%">
+                        <Label text="{GoiMS>/TIMELINE/TL_EndDate4}" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Panel>
+        <Title text="Danh sách file template" />
+        <VBox class="customVBoxSpacing">
+            <u:UploadSet
+                id="gmsUploadSet"
+                mode="None"
+                uploadButtonInvisible="true"
+                items="{GoiMS>/ATTACHMENTS}"
+            >
+                <u:toolbar>
+                    <OverflowToolbar>
+                        <Title text="{i18n>fileTemplate}" />
+                        <ToolbarSeparator />
+                    </OverflowToolbar>
+                </u:toolbar>
+                <u:items>
+                    <u:UploadSetItem
+                        url="{GoiMS>Url}"
+                        fileName="{GoiMS>Filename}"
+                        mediaType="{GoiMS>Mimetype}"
+                        visibleEdit="false"
+                        visibleRemove="false"
+                        enabledEdit="false"
+                        openPressed="onOpenPressed"
+                    >
+                        <u:attributes>
+                            <ObjectAttribute
+                                title="Nguời tạo"
+                                text="{GoiMS>CreateBy}"
+                                active="false"
+                            />
+                            <ObjectAttribute
+                                title="Ngày tạo"
+                                text="{GoiMS>CreateDate} {GoiMS>CreateTime}"
+                                active="false"
+                            />
+                        </u:attributes>
+                    </u:UploadSetItem>
+                </u:items>
+            </u:UploadSet>
+        </VBox>
+    </Panel>
+</core:FragmentDefinition>

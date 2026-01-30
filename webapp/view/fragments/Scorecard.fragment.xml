@@ -1,0 +1,158 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:u="sap.ui.unified"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+>
+    <Panel>
+        <VBox>
+            <table:TreeTable
+                id="scoreCardTree"
+                rows="{path:'GoiMS>/SCORECARD', parameters:{arrayNames:['categories']}}"
+                selectionMode="MultiToggle"
+                enableSelectAll="false"
+                rowSelectionChange="onScoreCardSelectChange"
+                rowsUpdated="onScoreCardRowsUpdated"
+                toggleOpenState="onToggleOpenState"
+                width="100%"
+                class="sapUiSmallMarginBottom sapUiSmallMarginTop"
+            >
+                <table:extension>
+                    <OverflowToolbar>
+                        <Title
+                            id="title"
+                            text="ScoreCard"
+                        />
+                        <Button
+                            id="btnAddNhomTc"
+                            icon="sap-cion://add"
+                            class="sapUiSmallMarginEnd"
+                            press="onAddNhomTC"
+                        />
+                        <Button
+                            id="btnEditNhomTc"
+                            icon="sap-cion://edit"
+                            class="sapUiSmallMarginEnd"
+                            press="onEditNhomTC"
+                            enabled="false"
+                        />
+                        <Button
+                            id="btnDeleteNhomTc"
+                            enabled="false"
+                            icon="sap-cion://add"
+                            class="sapUiSmallMarginEnd"
+                            press="onDeleteNhomTC"
+                        />
+                        <u:FileUploader
+                            class="sapUiSmallMarginEnd"
+                            id="fileUploader"
+                            enabled="false"
+                            sameFilenameAllowed="true"
+                            iconOnly="true"
+                            buttonOnly="true"
+                            fileType="XLSX,xlsx"
+                            icon="sap-icon://browse-folder"
+                            iconFirst="true"
+                            style="Emphasized"
+                            change="onImport"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Thu gọn"
+                            press="onCollapseAll"
+                        />
+                        <Button
+                            text="Mở rộng"
+                            press="onExpandAll"
+                        />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column>
+                        <Label text="{i18n>tieuChi}" />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>TieuChi}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="11rem">
+                        <Label
+                            text="{i18n>yeuCauChiTiet1}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                text="{GoiMS>Ycchitiet1}"
+                                wrapping="true"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label
+                            text="{i18n>yeuCauChiTiet2}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>Ycchitiet2}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="4rem">
+                        <Label
+                            text="{i18n>loaiYeuCau}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>Yctoithieu}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label text="{i18n>canCuDanhGia}" />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>Cancuchamdiem}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="15rem">
+                        <Label
+                            text="{i18n>cachThucDanhGia}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>Cosochamdiem}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="4rem">
+                        <Label
+                            text="{i18n>tytrong}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>Tytrong}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="4.5rem">
+                        <Label
+                            text="{i18n>nguoiCham}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>NguoiCham}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label
+                            text="{i18n>ghiChu}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <FormattedText htmlText="{GoiMS>GhiChu}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:TreeTable>
+        </VBox>
+    </Panel>
+</core:FragmentDefinition>

@@ -1,0 +1,266 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:layout="sap.ui.layout"
+>
+    <Panel>
+        <VBox>
+            <Table
+                id="tableNCC"
+                items="{detailGMS>danhSachNCCBaoGia}"
+            >
+                <headerToolbar>
+                    <OverflowToolbar class="sapMTBHeader-CTX">
+                        <Title text="Danh sách nhà cung cấp báo giá đến" />
+                        <ToolbarSpacer />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="12em">
+                        <Text text="{i18n>maNcc}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>nhaCungCap}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>Pass_Fail}" />
+                    </Column>
+                    <Column>
+                        <Text text="Điểm tài chính" />
+                    </Column>
+                    <Column>
+                        <Text text="Điểm phi tài chính" />
+                    </Column>
+                    <Column>
+                        <Text text="Trạng thái nhận báo giá" />
+                    </Column>
+                    <Column>
+                        <Text text="Địa chỉ" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{detailGMS>Mancc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>Tenncc}" />
+                        </cells>
+                        <cells>
+                            <ObjectStatus
+                                text="{detailGMS>DiemTxt}"
+                                state="{= ${detailGMS>DiemTxt} === 'PASS' ?'Success':'Error'}"
+                            />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>DiemTc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>DiemPtc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>Tong}" />
+                        </cells>
+                        <cells>
+                            <ObjectStatus
+                                icon="{parts:['detailGMS>NccStatus'], formatter:'.getIcon'}"
+                                text="{parts:['detailGMS>NccStatus'], formatter:'.getStatusText'}"
+                                state="{parts:['detailGMS>NccStatus'], formatter:'.getStatus1'}"
+                                inverted="true"
+                                class="sapUiSmallMarginBottom"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+        <VBox>
+            <Title text="{i18n>thongTinNCCDaChon}" />
+            <Table
+                id="tableNCCDaChon"
+                items="{DSNCCDaChon>/rows}"
+                mode="None"
+                noDataText="{i18n>chuaCoNCCDuocChon}"
+            >
+                <headerToolbar>
+                    <OverflowToolbar class="sapMTBHeader-CTX">
+                        <Label
+                            text="{i18n>danhsachNCC}"
+                            design="Bold"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            id="buttonChonNCCKhac"
+                            text="{i18n>chonNCCKhac}"
+                            type="Emphasized"
+                            press="openDialogChonNCCKhac"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="16rem">
+                        <Text text="{i18n>maNcc}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>NCC}" />
+                    </Column>
+                    <Column
+                        width="16rem"
+                        hAlign="Center"
+                    >
+                        <Text text="{i18n>DiemNangLuc}" />
+                    </Column>
+                    <Column
+                        width="16rem"
+                        hAlign="Center"
+                    >
+                        <Text text="{i18n>daMua}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>diaChi}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>action}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation">
+                        <cells>
+                            <Text text="{DSNCCDaChon>Mancc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Tenncc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Diemnl}" />
+                        </cells>
+                        <HBox
+                            justifyContent="Center"
+                            alignItems="Center"
+                        >
+                            <Text
+                                text="{DSNCCDaChon>Danhgia}"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <core:Icon
+                                src="sap-icon://favorite"
+                                color="#FFA500"
+                            />
+                        </HBox>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Solanmua}" />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>Diachincc}" />
+                        </cells>
+                        <cells>
+                            <HBox justifyContent="Center">
+                                <Button
+                                    icon="sap-icon://decline"
+                                    type="Transparent"
+                                    press="onDeleteRow"
+                                    enabled="{checkButton>/check}"
+                                />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <HBox
+                justifyContent="End"
+                class="sapUiTinyMarginEnd"
+            >
+                <Button
+                    id="buttonSaveNCC"
+                    text="{i18n>luu}"
+                    press="onSubmitNCC"
+                />
+            </HBox>
+        </VBox>
+        <VBox>
+            <Title text="{i18n>thongtinNCCGoiY}" />
+            <Table
+                id="DSNCCGoiY"
+                items="{DSNCCGoiY>/rows}"
+                mode="{= ${trangThaiPheDuyet>/levels/0/Action}=== true ?'MultiSelect':'None'}"
+                selectionChange="selectNCC"
+            >
+                <headerToolbar>
+                    <OverflowToolbar class="sapMTBHeader-CTX">
+                        <Label
+                            text="{i18n>danhsachNCC}"
+                            design="Bold"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            id="buttonChonNCC"
+                            text="{i18n>chonNCC}"
+                            type="Emphasized"
+                            press="onSelectNCC"
+                            enabled="false"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="16rem">
+                        <Text text="{i18n>maNcc}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>NCC}" />
+                    </Column>
+                    <Column
+                        width="16rem"
+                        hAlign="Center"
+                    >
+                        <Text text="{i18n>DiemNangLuc}" />
+                    </Column>
+                    <Column
+                        width="16rem"
+                        hAlign="Center"
+                    >
+                        <Text text="{i18n>daMua}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>diaChi}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation">
+                        <cells>
+                            <Text text="{DSNCCDaChon>Mancc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Tenncc}" />
+                        </cells>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Diemnl}" />
+                        </cells>
+                        <HBox
+                            justifyContent="Center"
+                            alignItems="Center"
+                        >
+                            <Text
+                                text="{DSNCCDaChon>Danhgia}"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <core:Icon
+                                src="sap-icon://favorite"
+                                color="#FFA500"
+                            />
+                        </HBox>
+                        <cells>
+                            <Text text="{DSNCCDaChon>Solanmua}" />
+                        </cells>
+                        <cells>
+                            <Text text="{detailGMS>Diachincc}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+    </Panel>
+</core:FragmentDefinition>

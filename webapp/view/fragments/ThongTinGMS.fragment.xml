@@ -1,0 +1,336 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:u="sap.ui.unified"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <Panel>
+        <VBox>
+            <table:Table
+                rows="{trangThaiPheDuyet>/levels}"
+                selectionMode="None"
+                visibleRowCount="4"
+                class="sapUiSmallMarginBottom"
+            >
+                <table:extension>
+                    <OverflowToolbar>
+                        <Title text="{i18n>trangThaiPheDuyet}" />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column>
+                        <Label text="{i18n>level}" />
+                        <table:template>
+                            <Text text="{trangThaiPheDuyet>Text}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label
+                            text="{i18n>Status}"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text text="{trangThaiPheDuyet>Status}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label text="{i18n>action}" />
+                        <table:template>
+                            <HBox>
+                                <Button
+                                    text="{parts:['trangThaiPheDuyet>Level'], formatter:'.setTextButton'}"
+                                    type="{parts:['trangThaiPheDuyet>level'], formatter:'.setTypeButtonPheDuyet'}"
+                                    press="onSubmitStatus"
+                                    enabled="{trangThaiPheDuyet>Action}"
+                                    class="sapUiSmallMarginEnd"
+                                    app:buttonData="approve{trangThaiPheDuyet>Level}"
+                                />
+                                <Button
+                                    text="{= ${trangThaiPheDuyet>Level}=== '02' ? 'Không đồng ý' : 'Từ chối'}"
+                                    visible="{parts:['trangThaiPheDuyet>Level'], formatter:'.setVisibleButtonPheDuyet'}"
+                                    type="Reject"
+                                    press="onSubmitStatus"
+                                    enabled="{trangThaiPheDuyet>Action}"
+                                    class="sapUiSmallMarginEnd"
+                                    app:buttonData="approve{trangThaiPheDuyet>Level}"
+                                />
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+            <table:Table
+                rows="{dauMoi>/rows}"
+                selectionMode="None"
+                visibleRowCountMode="Auto"
+                class="sapUiSmallMarginBottom"
+            >
+                <table:extension>
+                    <OverflowToolbar>
+                        <Title text="Đầu mối các đơn gị tham gia" />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column>
+                        <Label text="Đơn vị tham gia" />
+                        <table:template>
+                            <Text text="{dauMoi>DauMoiDVTG}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column>
+                        <Label text="Đầu mối" />
+                        <table:template>
+                            <Text text="{dauMoi>UserID}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+            <Title text="{i18n>ThoiGianBaoGia}" />
+            <HBox
+                justifyContent="SpaceBetween"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="{i18n>thoiGianNhanBaoGiaCuaNcc}" />
+                </VBox>
+                <VBox width="20%">
+                    <Label text="{i18n>thoiGianBatDau}" />
+                    <Label
+                        text="{detailHeader>/rows/StartDate}"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <Label text="{i18n>thoiGianKetThuc}" />
+                    <Label
+                        text="{detailHeader>/rows/EndDate}"
+                        width="100%"
+                    />
+                </VBox>
+            </HBox>
+
+            <table:Table
+                id="prTable"
+                enableSelectAll="true"
+                rows="{detailTable>/rows}"
+                selectionMode="None"
+                enableBusyIndicator="true"
+                sort="onSort"
+                columnMove="onColumnMove"
+                columnResize="onColumResize"
+                rowActionCount="1"
+                class="sapUiSmallMarginBottom"
+            >
+                <table:extension>
+                    <OverflowToolbar class="sapMTBHeader-CTX">
+                        <Title
+                            text="{i18n>danhSachPr}"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <ToolbarSpacer />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:noData>
+                    <IllustratedMessage
+                        illustrationType="sapIllus-NoSearchResults"
+                        enableVerticalResponsiveness="true"
+                        enableDefaultTitleAndDescription="false"
+                        title="No results found"
+                        description="Try changing your search criteria."
+                    />
+                </table:noData>
+                <table:dependents>
+                    <columnmenu:Menu>
+                        <columnmenu:items>
+                            <columnmenu:ActionItem
+                                icon="sap-icon://sort"
+                                label="Sort"
+                                press="onColumnHeaderItemPress"
+                            />
+                            <columnmenu:ActionItem
+                                icon="sap-icon://table-column"
+                                label="Columns"
+                                press="onColumnHeaderItemPress"
+                            />
+                        </columnmenu:items>
+                    </columnmenu:Menu>
+                </table:dependents>
+                <table:columns>
+                    <table:Column
+                        id="MaPR"
+                        sortProperty="MaPR"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>maPr}"
+                            tooltip="{i18n>maPr}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Banfn}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="MaItem"
+                        sortProperty="MaPR"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>prItem}"
+                            tooltip="{i18n>prItem}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Bnfpo}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="ReleaseDate"
+                        sortProperty="ReleaseDate"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>dateRelease}"
+                            tooltip="{i18n>dateRelease}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Erdat}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="PRType"
+                        sortProperty="PRType"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>loaiPr}"
+                            tooltip="{i18n>loaiPr}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Bsart}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="HangHoa"
+                        sortProperty="HangHoa"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>hangHoa}"
+                            tooltip="{i18n>hangHoa}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Txz01}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="SoLuong"
+                        sortProperty="SoLuong"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>soLuong}"
+                            tooltip="{i18n>soLuong}"
+                        />
+                        <table:template>
+                            <Text
+                                text="{path:'detailTable>Menge' , formatter:'.fomarquantity'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="DonVoDoLuong"
+                        sortProperty="PRType"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>donViDoLuong}"
+                            tooltip="{i18n>donViDoLuong}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Meins}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="Ekgrp"
+                        sortProperty="PRType"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>purcharsingGroup}"
+                            tooltip="{i18n>purcharsingGroup}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Ekgrp}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NhomHangHoa"
+                        sortProperty="NhomHangHoa"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>nhomHangHoa}"
+                            tooltip="{i18n>nhomHangHoa}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>Matkl}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NgayMoBaoGia"
+                        sortProperty="NgayMoBaoGia"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>batDauNhanBaoGia}"
+                            tooltip="{i18n>batDauNhanBaoGia}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>StartDate}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NgayDongBaoGia"
+                        sortProperty="NgayDongBaoGia"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                    >
+                        <Label
+                            text="{i18n>ketThucNhanBaoGia}"
+                            tooltip="{i18n>ketThucNhanBaoGia}"
+                        />
+                        <table:template>
+                            <Text text="{detailTable>EndDate}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox>
+    </Panel>
+</core:FragmentDefinition>

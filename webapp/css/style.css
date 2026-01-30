@@ -1,0 +1,29 @@
+/* Enter your custom styles here */.sapMITHead {
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.rightContent .sapMFlexBoxJustifyStart {
+  justify-content: flex-end !important;
+}
+
+.marginLeft {
+  margin-left: 10px !important;
+}
+
+.btnMarginLeft .sapMBtnInner {
+  margin-left: 10px !important;
+}
+
+.customVBoxSpacing {
+  margin-bottom: 30px;
+}
+
+#__table0-nodata,
+#__table1-nodata {
+  display: none !important;
+}
+
+.sapMUCNoDataPage {
+  min-height: 230px !important;
+}
