@@ -1,0 +1,884 @@
+<core:FragmentDefinition
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+>
+    <Panel class="contentPanel">
+        <MessageStrip
+            class="sapUiSmallMarginBottom"
+            text="Mã gói mua sắm: {GoiMS>/HEADER/Magms}"
+            showIcon="true"
+        />
+
+        <VBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="{i18n>dauViecThucHien}"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <Label
+                        text="{i18n>thoiGianBatDau}"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <Label
+                        text="{i18n>thoiGianKetThuc}"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="B1: Đề xuất nhu cầu hàng hoá dịch vụ"
+                        design="Bold"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate1"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_StartDate1', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                        placeholder=""
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate1"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_EndDate1', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Lập tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate2"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate2', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate2"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate2', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Đồng thuận tờ trình"
+                        design="Bold"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate3"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate3', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate3"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate3', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label text="- Duyệt tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate4"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate4', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate4"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate4', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="{i18n>step2}"
+                        design="Bold"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate5"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_StartDate5', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                        placeholder=""
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate5"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_EndDate5', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Lập tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate6"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate6', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate6"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate6', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Đồng thuận tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate7"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate7', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate7"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate7', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label text="- Duyệt tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate8"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate8', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate8"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate8', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="{i18n>step3}"
+                        design="Bold"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate9"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_StartDate9', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                        placeholder=""
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate9"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_EndDate9', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Đấu thầu/ Chào giá" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate10"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate10', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate10"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate10', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Chấm thầu/ Chào giá"
+                        design="Bold"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate11"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate11', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate11"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate11', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Duyệt KQ chấm thầu/ chào giá và PA đàm phán"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate12"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate12', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate12"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate12', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label text="- Duyệt KQ chấm thầu" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate13"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate13', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate13"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate13', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+        </VBox>
+        <VBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="{i18n>step4}"
+                        design="Bold"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate14"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_StartDate14', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                        placeholder=""
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate14"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_EndDate14', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Lập tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate15"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate15', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate15"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate15', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Đồng thuận tờ trình"
+                        design="Bold"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate16"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate16', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate16"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate16', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label text="- Duyệt tờ trình" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate17"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate17', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate17"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate17', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+        </VBox>
+        <VBox class="sapUiSmallMarginBottom">
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="{i18n>step5}"
+                        design="Bold"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate18"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_StartDate18', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                        placeholder=""
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate18"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/HEADER/TL_EndDate18', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label text="- Đàm phán hợp đồng" />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate19"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate19', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_EndDate19"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate19', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Đồng thuận hợp đồng"
+                        design="Bold"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate20"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate20', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+             }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate20"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate20', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                width="100%"
+                class="sapUiSmallMarginBottom"
+            >
+                <VBox width="40%">
+                    <Label
+                        text="- Ký hợp đồng"
+                        width="100%"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        width="100%"
+                        id="TL_StartDate21"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_StartDate21', 
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {pattern: 'yyyy-MM-dd' }
+          }"
+                        required="true"
+                    />
+                </VBox>
+                <VBox width="20%">
+                    <DatePicker
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="yyyy-MM-dd"
+                        id="TL_EndDate21"
+                        fieldGroupIds="validate"
+                        valueStateText="{i18n>invalidDate}"
+                        value="{
+            path:'GoiMS>/TIMELINE/TL_EndDate21', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'yyyy-MM-dd' } }"
+                        required="true"
+                    />
+                </VBox>
+            </HBox>
+        </VBox>
+        <OverflowToolbar>
+            <ToolbarSpacer />
+            <Button
+                icon="sap-icon://simulate"
+                id="SLA"
+                text="Tính ngày SLA"
+                type="Emphasized"
+                press="onCountDay"
+            />
+        </OverflowToolbar>
+    </Panel>
+</core:FragmentDefinition>

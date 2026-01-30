@@ -1,0 +1,166 @@
+<core:FragmentDefinition
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+    xmlns:table="sap.ui.table"
+>
+    <Panel class="contentPanel">
+        <MessageStrip
+            class="sapUiSmallMarginBottom"
+            text="Mã gói mua sắm: {GoiMS>/HEADER/Magms}"
+            showIcon="true"
+        />
+        <VBox>
+            <Label
+                text="{i18n>tenGoiMS}"
+                required="true"
+                design="Bold"
+            />
+            <Input
+                liveChange="livechange"
+                width="30%"
+                id="tenGMS"
+                value="{path:'/HEADER/Tenms'}"
+                enabled="true"
+                placeholder="Nhập tên gói mua sắm"
+                fieldGroupIds="pr"
+                valueStateText="{i18n>invalidText}"
+                required="true"
+                change="changNameGMS"
+            />
+        </VBox>
+        <table:Table
+            id="TablePR"
+            rows="{PR>/rows}"
+            selectionMode="MultiToggle"
+            visibleRowCount="1"
+            rowSelectionChange="selectionRows"
+        >
+            <table:extension>
+                <OverflowToolbar style="Standard">
+                    <Label
+                        text="PR: "
+                        design="Bold"
+                    />
+                    <ToolbarSpacer />
+                    <Button
+                        press="onDeleteRows"
+                        icon="sap-icon://delete"
+                        type="Ghost"
+                    />
+                    <Button
+                        type="Emphasized"
+                        text="{i18n>themHang}"
+                        press="onAddNewRows"
+                        icon="sap-icon://sys-add"
+                    />
+                </OverflowToolbar>
+            </table:extension>
+            <table:columns>
+                <table:Column>
+                    <Label text="Tên hàng hoá/ dịch vụ" />
+                    <table:template>
+                        <Input
+                            id="tenHH"
+                            fieldGroupIds="prTest"
+                            placeholder="Nhập tên hàng hoá/dịch vụ"
+                            value="{PR>tenHangHoa}"
+                            valueState="{PR>vl_thh}"
+                            liveChange="livechange"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Nhóm hàng hoá/ dịch vụ" />
+                    <table:template>
+                        <Input
+                            id="nhomHHDV"
+                            valueHelpRequest="onOpenDialog2"
+                            placeholder="Chọn nhóm hàng hoá/dịch vụ"
+                            showValueHelp="true"
+                            valueHelpOnly="true"
+                            value="{PR>nhh}"
+                            valueState="{PR>vl_nhh}"
+                            liveChange="livechange"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="{i18n>purcharsingGroup}" />
+                    <table:template>
+                        <Input
+                            id="PRGroup"
+                            fieldGroupIds="prTest"
+                            placeholder="Chọn PurcharsingGroup"
+                            showValueHelp="true"
+                            valueHelpOnly="true"
+                            valueHelpRequest=".onOpenDialog"
+                            value="{PR>pcr}"
+                            valueState="{PR>vl_pcr}"
+                            liveChange="livechange"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="{i18n>soLuong}" />
+                    <table:template>
+                        <Input
+                            type="Text"
+                            id="sl"
+                            fieldGroupIds="prTest"
+                            placeholder="Nhập số lượng"
+                            maxLength="13"
+                            value="{PR>soLuong}"
+                            valueState="{PR>vl_sl}"
+                            liveChange="livechangeSl"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Đơn vị đo" />
+                    <table:template>
+                        <Input
+                            id="input3"
+                            placeholder="Chọn đơn vị đo"
+                            showValueHelp="true"
+                            valueHelpOnly="true"
+                            valueHelpRequest=".onOpenDialog3"
+                            value="{PR>dvt}"
+                            valueState="{PR>vl_dvt}"
+                            valueStateText="{PR>vl_dvt_text}"
+                            liveChange="livechange"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Giá(VND)" />
+                    <table:template>
+                        <Input
+                            id="gia"
+                            fieldGroupIds="prTest"
+                            type="Text"
+                            placeholder="Nhập giá"
+                            maxLength="11"
+                            value="{PR>gia}"
+                            valueState="{PR>vl_gia}"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Thành tiền(VND)" />
+                    <table:template>
+                        <Input
+                            editable="false"
+                            value=""
+                            fieldGroupIds="prTest"
+                        />
+                    </table:template>
+                </table:Column>
+            </table:columns>
+        </table:Table>
+    </Panel>
+</core:FragmentDefinition>

@@ -1,0 +1,463 @@
+<core:FragmentDefinition
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+>
+    <Panel class="contentPanel">
+        <MessageStrip
+            id="msgGMS"
+            text="Mã gói mua sắm : {GoiMs>/HEADER/Magms}"
+            showIcon="true"
+            class="sapUiSmallMarginBottom"
+        />
+        <MessageStrip
+            id="msgInvalidUsers"
+            type="Error"
+            enableFormattedText="true"
+            visible="false"
+            showCloseButton="true"
+            text="Invalid users"
+            showIcon="true"
+            class="sapUiSmallMarginBottom"
+        />
+        <Label
+            design="Bold"
+            text="Gói mua sắm tham chiếu"
+        />
+        <SearchField
+            id="searchGMS"
+            placeholder="Nhập mã GMS để tham chiếu ma trận"
+            width="35%"
+            search="searchGMS"
+            maxLength="15"
+        />
+        <Table
+            id="TOINIT_MT"
+            items="{GoiMS>/APRVAMATRIX/TOINIT_MT}"
+        >
+            <headerToolbar>
+                <OverflowToolbar class="sapMTBHeader-CTX">
+                    <Label
+                        text="{i18n>step2}"
+                        design="Bold"
+                    />
+                    <ToolbarSpacer />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{i18n>donViThamGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>xayDungDauBai}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>dongThuan}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetDauBaiC1}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetDauBaiC2}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>thongBaoMoiChaoGia}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label text="{GoiMS>ParticiUnitText}" />
+                        <Input
+                            value="{GoiMS>BuildRequire}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup1,TOINIT_MT"
+                            enabled="{= ${GoiMS>check} === true ? false : true}"
+                        />
+                        <MultiInput
+                            id="multiInput"
+                            tokenUpdate="onInputLiveChange"
+                            fieldGroupIds="TOINIT_MT,multiInputGroup"
+                            showValueHelp="false"
+                            showClearIcon="true"
+                            tokens="{GoiMS>PreApprovers}"
+                        >
+                            <tokens>
+                                <Token
+                                    key="{GoiMS>key}"
+                                    text="{GoiMS>text}"
+                                />
+                            </tokens>
+                        </MultiInput>
+                        <Input
+                            value="{GoiMS>Approve1}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="TOINIT_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Approve2}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup2,TOINIT_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Announce}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup3,TOINIT_MT"
+                            enabled="{= ${GoiMS>check}===true ? false :true}"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <Table
+            id="TOCDDP_MT"
+            items="{GoiMS>/APRVMATRIX/TOCDDP_MT}"
+        >
+            <headerToolbar>
+                <OverflowToolbar class="sapMTBHeader-CTX">
+                    <Label
+                        text="{= ${checkEnable>/check}=== false ? 'Bước 3: Phê duyệt kết quả chấm điểm NCC vào phương án đàm phán':'Bước 3.1: Phê duyệt kết quả chấm điểm Phi tài chính'}"
+                        design="Bold"
+                    />
+                    <ToolbarSeparator />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{i18n>donViThamGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>maHoSoChaoGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>chungKienMaHoSo}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>chamDiem}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>trinhDuyetKetQuaChamDiem}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>xemXetKetQua}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetD1}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetD2}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label text="{GoiMS>ParticiUnitText}" />
+                        <Input
+                            value="{GoiMS>OpenFolder}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup4,TOCDDP_MT"
+                            enabled="{= ${GoiMS>check}===true ? false : true}"
+                        />
+
+                        <Input
+                            value="{GoiMS>Supervisor}"
+                            fieldGroupIds="TOCDDP_MT"
+                        />
+
+                        <Input
+                            value="{GoiMS>Score}"
+                            fieldGroupIds="TOCDDP_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Tdkq}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup5,TOCDDP_MT"
+                            enabled="{= ${GoiMS>check}===true ? false :true}"
+                        />
+                        <MultiInput
+                            showValueHelp="false"
+                            showClearIcon="true"
+                            tokens="{GoiMS>PreApprovers}"
+                            fieldGroupIds="TOCDDP_MT,multiInputGroup"
+                        >
+                            <tokens>
+                                <Token
+                                    key="{GoiMS>key}"
+                                    text="{GoiMS>text}"
+                                />
+                            </tokens>
+                        </MultiInput>
+                        <Input
+                            value="{GoiMS>Approve1}"
+                            fieldGroupIds="TOCDDP_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Approve2}"
+                            fieldGroupIds="eliteGroup6,TOCDDP_MT"
+                            liveChange="onInputLiveChange"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <Table
+            id="TOCDDP2_MT"
+            items="{GoiMS>/APRVMATRIX/TOCDDP2_MT}"
+            visible="{checkEnable>/check}"
+        >
+            <headerToolbar>
+                <OverflowToolbar class="sapMTBHeader-CTX">
+                    <Label
+                        text="{i18n>step3_2}"
+                        design="Bold"
+                    />
+                    <ToolbarSeparator />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{i18n>donViThamGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>maHoSoChaoGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>chungKienMaHoSo}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>chamDiem}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>trinhDuyetKetQuaChamDiem}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>xemXetKetQua}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetD1}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetD2}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label text="{GoiMS>ParticiUnitText}" />
+                        <Input
+                            value="{GoiMS>OpenFolder}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup7,TOHD_MT"
+                            enabled="{= ${GoiMS>check}===true ? false : true}"
+                        />
+
+                        <Input
+                            id="inputTC2"
+                            value="{GoiMS>Supervisor}"
+                            fieldGroupIds="TOCDDP2_MT"
+                        />
+
+                        <Input
+                            value="{GoiMS>Score}"
+                            fieldGroupIds="TOCDDP2_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Tdkq}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup8,TOHD_MT"
+                            enabled="{= ${GoiMS>check}===true ? false :true}"
+                        />
+                        <MultiInput
+                            tokenUpdate="onInputLiveChange"
+                            showValueHelp="false"
+                            showClearIcon="true"
+                            tokens="{GoiMS>PreApprovers}"
+                            fieldGroupIds="TOCDDP2_MT,multiInputGroup"
+                        >
+                            <tokens>
+                                <Token
+                                    key="{GoiMS>key}"
+                                    text="{GoiMS>text}"
+                                />
+                            </tokens>
+                        </MultiInput>
+                        <Input
+                            value="{GoiMS>Approve1}"
+                            fieldGroupIds="TOCDDP2_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Approve2}"
+                            fieldGroupIds="eliteGroup9,TOCDDP2_MT"
+                            liveChange="onInputLiveChange"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <Table
+            id="TOCNCC_MT"
+            items="{GoiMS>/APRVMATRIX/TOCNCC_MT}"
+        >
+            <headerToolbar>
+                <OverflowToolbar class="sapMTBHeader-CTX">
+                    <Label
+                        text="{i18n>step4}"
+                        design="Bold"
+                    />
+                    <ToolbarSeparator />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{i18n>donViThamGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>trinhDuyetNcc}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>choYKienLuaChonNcc}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>Gdtt}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>Gdk}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>Tgd}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetLuaChon1}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetLuaChon2}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label text="{GoiMS>ParticiUnitText}" />
+                        <Input
+                            value="{GoiMS>Tdncc}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup10,TOHD_MT"
+                            enabled="{= ${GoiMS>check}===true ? false : true}"
+                        />
+
+                        <MultiInput
+                            showValueHelp="false"
+                            showClearIcon="true"
+                            tokens="{GoiMS>PreApprovers}"
+                            fieldGroupIds="TOCNCC_MT,multiInputGroup"
+                        >
+                            <tokens>
+                                <Token
+                                    key="{GoiMS>key}"
+                                    text="{GoiMS>text}"
+                                />
+                            </tokens>
+                        </MultiInput>
+                        <Input
+                            value="{GoiMS>Gdtt}"
+                            liveChange="onInputLiveChange"
+                        />
+                        <Input
+                            value="{GoiMS>Gdk}"
+                            liveChange="onInputLiveChange"
+                        />
+
+                        <Input
+                            value="{GoiMS>Tgd}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup13,TOHD_MT"
+                            enabled="{= ${GoiMS>check}===true ? false:true}"
+                        />
+                        <Input
+                            value="{GoiMS>Approve1}"
+                            fieldGroupIds="TOCNCC_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Approve2}"
+                            fieldGroupIds="eliteGroup14,TOCNCC_MT"
+                            liveChange="onInputLiveChange"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <Table
+            id="TOHD_MT"
+            items="{GoiMS>/APRVMATRIX/TOHD_MT}"
+        >
+            <headerToolbar>
+                <OverflowToolbar class="sapMTBHeader-CTX">
+                    <Label
+                        text="{i18n>step5}"
+                        design="Bold"
+                    />
+                    <ToolbarSeparator />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="{i18n>donViThamGia}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>khoitaoHopDong}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>choYKienHD}" />
+                </Column>
+                <Column>
+                    <Text text="{i18n>pheDuyetKyHPDongD1}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Label text="{GoiMS>ParticiUnitText}" />
+                        <Input
+                            value="{GoiMS>CreateHd}"
+                            liveChange="onInputLiveChange"
+                            fieldGroupIds="eliteGroup15,TOHD_MT"
+                            enabled="{= ${GoiMS>check}===true ? false : true}"
+                        />
+
+                        <MultiInput
+                            showValueHelp="false"
+                            showClearIcon="true"
+                            tokens="{GoiMS>PreApprovers}"
+                            fieldGroupIds="TOHD_MT,multiInputGroup"
+                        >
+                            <tokens>
+                                <Token
+                                    key="{GoiMS>key}"
+                                    text="{GoiMS>text}"
+                                />
+                            </tokens>
+                        </MultiInput>
+                        <Input
+                            value="{GoiMS>Gdtt}"
+                            liveChange="onInputLiveChange"
+                        />
+
+                        <Input
+                            value="{GoiMS>Approve1}"
+                            fieldGroupIds="TOHD_MT"
+                        />
+                        <Input
+                            value="{GoiMS>Approve2}"
+                            enabled="false"
+                            liveChange="onInputLiveChange"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Panel>
+</core:FragmentDefinition>

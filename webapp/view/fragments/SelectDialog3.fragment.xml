@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+>
+    <SelectDialog
+        id="selectDialog3"
+        title="Đơn vị tính"
+        items="{PR>/MeinsListSet}"
+        search="onSearchSelectDialog3"
+        confirm="confim3"
+        cancel="closeDialogSelect3"
+    >
+        <StandardListItem title="{PR>Meins} - {PR>Mseht}" />
+    </SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZODATA_MSTT_SP1_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="GMSTemplateList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="ObjectKey"/>
+                </Key>
+                <Property Name="FolderType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Loại hồ sơ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectKey" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="GUID 16" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Filename" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mimetype" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Attac.MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Field of type TIMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSTemplateFile" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="ObjectKey"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectKey" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="GUID 16" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Filename" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Content" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Attach. Contents" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mimetype" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Attac.MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSInit" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="IsInit" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tengms" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Tên GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToGMSPR" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitToGMSPR" FromRole="FromRole_GMSInitToGMSPR" ToRole="ToRole_GMSInitToGMSPR"/>
+            </EntityType>
+            <EntityType Name="GMSPR" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Banfn"/>
+                    <PropertyRef Name="Bnfpo"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Menge" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Banfn" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Purchase Req." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="3-Byte field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bnfpo" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Requisn. item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bsart" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Document Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erdat" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Txz01" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Short Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Preis" Type="Edm.String" Nullable="false" MaxLength="11" sap:unicode="false" sap:unit="Waers" sap:label="Valuation Price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Matkl" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Material Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ekgrp" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Purch. Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wgbex" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSHtms" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Htms" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Hình thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hscg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Hình thức mở HSCG" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ptms" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Phương thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PhamviGms" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Phạm vi GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Note" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="NOTE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSMT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToInitMT" Relationship="ZODATA_MSTT_SP1_SRV.GMSMTToInitMT" FromRole="FromRole_GMSMTToInitMT" ToRole="ToRole_GMSMTToInitMT"/>
+                <NavigationProperty Name="ToCddpMT" Relationship="ZODATA_MSTT_SP1_SRV.GMSMTToCddpMT" FromRole="FromRole_GMSMTToCddpMT" ToRole="ToRole_GMSMTToCddpMT"/>
+                <NavigationProperty Name="ToCddp2MT" Relationship="ZODATA_MSTT_SP1_SRV.GMSMTToCddp2MT" FromRole="FromRole_GMSMTToCddp2MT" ToRole="ToRole_GMSMTToCddp2MT"/>
+                <NavigationProperty Name="ToCnccMT" Relationship="ZODATA_MSTT_SP1_SRV.GMSMTToCnccMT" FromRole="FromRole_GMSMTToCnccMT" ToRole="ToRole_GMSMTToCnccMT"/>
+                <NavigationProperty Name="ToHdMT" Relationship="ZODATA_MSTT_SP1_SRV.GMSMTToHdMT" FromRole="FromRole_GMSMTToHdMT" ToRole="ToRole_GMSMTToHdMT"/>
+            </EntityType>
+            <EntityType Name="GMSTline" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="TlineStep"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Single-Character Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tennhomcv" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Logical System" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TlineStep" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="3-Byte field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSTlineHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToTline" Relationship="ZODATA_MSTT_SP1_SRV.GMSTlineHeaderToTline" FromRole="FromRole_GMSTlineHeaderToTline" ToRole="ToRole_GMSTlineHeaderToTline"/>
+            </EntityType>
+            <EntityType Name="SHHtms" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHPtms" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHHscg" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHPhamviGMS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHParticiUnit" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSInitData" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tengms" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Tên GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Start Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EndDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EndTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="End Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="GMS Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Substatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="GMS Substatus" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CancelText" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="CANCEL_TEXT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangeText" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="CHANGE_TEXT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToHtms" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitDataToHtms" FromRole="FromRole_GMSInitDataToHtms" ToRole="ToRole_GMSInitDataToHtms"/>
+                <NavigationProperty Name="ToTline" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitDataToTline" FromRole="FromRole_GMSInitDataToTline" ToRole="ToRole_GMSInitDataToTline"/>
+                <NavigationProperty Name="ToTemplateList" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitDataToTemplateList" FromRole="FromRole_GMSInitDataToTemplateList" ToRole="ToRole_GMSInitDataToTemplateList"/>
+                <NavigationProperty Name="ToMT" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitDataToMT" FromRole="FromRole_GMSInitDataToMT" ToRole="ToRole_GMSInitDataToMT"/>
+                <NavigationProperty Name="ToPR" Relationship="ZODATA_MSTT_SP1_SRV.GMSInitDataToPR" FromRole="FromRole_GMSInitDataToPR" ToRole="ToRole_GMSInitDataToPR"/>
+            </EntityType>
+            <EntityType Name="GMSInitMT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="ParticiUnit"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParticiUnit" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Đơn vị tham gia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateGms" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BuildRequire" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign5" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign6" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign7" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign8" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign9" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign10" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Announce" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSCddpMT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="ParticiUnit"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParticiUnit" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Đơn vị tham gia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OpenFolder" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Supervisor" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Score" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tdkq" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign5" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign6" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign7" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign8" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign9" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign10" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSCddp2MT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="ParticiUnit"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParticiUnit" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Đơn vị tham gia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OpenFolder" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Supervisor" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Score" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tdkq" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign5" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign6" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign7" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign8" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign9" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign10" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSCnccMT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="ParticiUnit"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParticiUnit" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Đơn vị tham gia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tdncc" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign5" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign6" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign7" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign8" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign9" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign10" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdtt" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdtt2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdtt3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdtt4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdk" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdk2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdk3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gdk4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tgd" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSHdMT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomcv"/>
+                    <PropertyRef Name="ParticiUnit"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ParticiUnit" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Đơn vị tham gia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateHd" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign3" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign4" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign5" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign6" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign7" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign8" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign9" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SubSign10" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve1" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approve2" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="MatklList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Matkl"/>
+                </Key>
+                <Property Name="Matkl" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Material Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wgbez" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Matl Grp Desc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="MeinsList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Meins"/>
+                </Key>
+                <Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mseht" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Meas. Unit Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="EkgrpList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Ekgrp"/>
+                </Key>
+                <Property Name="Ekgrp" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Purch. Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Eknam" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PRList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Banfn"/>
+                    <PropertyRef Name="Bnfpo"/>
+                    <PropertyRef Name="Ekgrp"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Banfn" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Purchase Req." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bnfpo" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Requisn. item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bsart" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Document Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erdat" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Changed On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Loekz" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Del. Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Txz01" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Short Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Menge" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="3-Byte field" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Matkl" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Material Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ekgrp" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Purch. Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wgbez" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartDate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ngày bắt đầu báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EndDate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ngày đóng báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Gói mua sắm status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Substatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Sub status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Người tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PRHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Tengms"/>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Tengms" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Tên gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToPrList" Relationship="ZODATA_MSTT_SP1_SRV.PRHeaderToPrList" FromRole="FromRole_PRHeaderToPrList" ToRole="ToRole_PRHeaderToPrList"/>
+            </EntityType>
+            <EntityType Name="SHManhomcv" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHGMSStatus" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHSubStatus" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SHNCCStatus" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FieldKey"/>
+                </Key>
+                <Property Name="FieldKey" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FieldValue" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Text (200 char)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="StartProcess" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="ObjectKey" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Object Key" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="CreateDate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tengms" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Tên GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartDate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EndDate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="GMS Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Substatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="GMS Substatus" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Htms" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Hình thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hscg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Hình thức mở HSCG" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ptms" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Phương thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="GMSTlineHeaderToTline" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSTlineHeader" Multiplicity="1" Role="FromRole_GMSTlineHeaderToTline"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSTline" Multiplicity="*" Role="ToRole_GMSTlineHeaderToTline"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSTlineHeaderToTline">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSTlineHeaderToTline">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="PRHeaderToPrList" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.PRHeader" Multiplicity="1" Role="FromRole_PRHeaderToPrList"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.PRList" Multiplicity="*" Role="ToRole_PRHeaderToPrList"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_PRHeaderToPrList">
+                        <PropertyRef Name="Tengms"/>
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_PRHeaderToPrList">
+                        <PropertyRef Name="Matkl"/>
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitDataToHtms" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitData" Multiplicity="1" Role="FromRole_GMSInitDataToHtms"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSHtms" Multiplicity="1" Role="ToRole_GMSInitDataToHtms"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitDataToHtms">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitDataToHtms">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitDataToTline" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitData" Multiplicity="1" Role="FromRole_GMSInitDataToTline"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSTline" Multiplicity="*" Role="ToRole_GMSInitDataToTline"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitDataToTline">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitDataToTline">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitDataToTemplateList" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitData" Multiplicity="1" Role="FromRole_GMSInitDataToTemplateList"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSTemplateList" Multiplicity="*" Role="ToRole_GMSInitDataToTemplateList"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitDataToTemplateList">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitDataToTemplateList">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitDataToMT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitData" Multiplicity="1" Role="FromRole_GMSInitDataToMT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="ToRole_GMSInitDataToMT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitDataToMT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitDataToMT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitDataToPR" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitData" Multiplicity="1" Role="FromRole_GMSInitDataToPR"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSPR" Multiplicity="*" Role="ToRole_GMSInitDataToPR"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitDataToPR">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitDataToPR">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSInitToGMSPR" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInit" Multiplicity="1" Role="FromRole_GMSInitToGMSPR"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSPR" Multiplicity="*" Role="ToRole_GMSInitToGMSPR"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSInitToGMSPR">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSInitToGMSPR">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSMTToInitMT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="FromRole_GMSMTToInitMT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSInitMT" Multiplicity="*" Role="ToRole_GMSMTToInitMT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSMTToInitMT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSMTToInitMT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSMTToCddpMT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="FromRole_GMSMTToCddpMT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSCddpMT" Multiplicity="*" Role="ToRole_GMSMTToCddpMT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSMTToCddpMT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSMTToCddpMT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSMTToCddp2MT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="FromRole_GMSMTToCddp2MT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSCddp2MT" Multiplicity="*" Role="ToRole_GMSMTToCddp2MT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSMTToCddp2MT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSMTToCddp2MT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSMTToCnccMT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="FromRole_GMSMTToCnccMT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSCnccMT" Multiplicity="*" Role="ToRole_GMSMTToCnccMT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSMTToCnccMT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSMTToCnccMT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GMSMTToHdMT" sap:content-version="1">
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSMT" Multiplicity="1" Role="FromRole_GMSMTToHdMT"/>
+                <End Type="ZODATA_MSTT_SP1_SRV.GMSHdMT" Multiplicity="*" Role="ToRole_GMSMTToHdMT"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GMSMTToHdMT">
+                        <PropertyRef Name="Magms"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GMSMTToHdMT">
+                        <PropertyRef Name="Magms"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZODATA_MSTT_SP1_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="GMSTemplateListSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSTemplateList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSTemplateFileSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSTemplateFile" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSInitSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSInit" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSPRSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSPR" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSHtmsSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSHtms" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSMTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSTlineSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSTline" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSTlineHeaderSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSTlineHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SHHtmsSet" EntityType="ZODATA_MSTT_SP1_SRV.SHHtms" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHPtmsSet" EntityType="ZODATA_MSTT_SP1_SRV.SHPtms" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHHscgSet" EntityType="ZODATA_MSTT_SP1_SRV.SHHscg" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHPhamviGMSSet" EntityType="ZODATA_MSTT_SP1_SRV.SHPhamviGMS" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHParticiUnitSet" EntityType="ZODATA_MSTT_SP1_SRV.SHParticiUnit" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSInitDataSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSInitData" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSInitMTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSInitMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSCddpMTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSCddpMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSCddp2MTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSCddp2MT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSCnccMTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSCnccMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSHdMTSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSHdMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="MatklListSet" EntityType="ZODATA_MSTT_SP1_SRV.MatklList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MeinsListSet" EntityType="ZODATA_MSTT_SP1_SRV.MeinsList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="EkgrpListSet" EntityType="ZODATA_MSTT_SP1_SRV.EkgrpList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PRListSet" EntityType="ZODATA_MSTT_SP1_SRV.PRList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PRHeaderSet" EntityType="ZODATA_MSTT_SP1_SRV.PRHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SHManhomcvSet" EntityType="ZODATA_MSTT_SP1_SRV.SHManhomcv" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHGMSStatusSet" EntityType="ZODATA_MSTT_SP1_SRV.SHGMSStatus" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHSubStatusSet" EntityType="ZODATA_MSTT_SP1_SRV.SHSubStatus" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SHNCCStatusSet" EntityType="ZODATA_MSTT_SP1_SRV.SHNCCStatus" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="StartProcessSet" EntityType="ZODATA_MSTT_SP1_SRV.StartProcess" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSListSet" EntityType="ZODATA_MSTT_SP1_SRV.GMSList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="GMSInitToGMSPRSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitToGMSPR" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitSet" Role="FromRole_GMSInitToGMSPR"/>
+                    <End EntitySet="GMSPRSet" Role="ToRole_GMSInitToGMSPR"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSInitDataToHtmsSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitDataToHtms" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitDataSet" Role="FromRole_GMSInitDataToHtms"/>
+                    <End EntitySet="GMSHtmsSet" Role="ToRole_GMSInitDataToHtms"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSMTToInitMTSet" Association="ZODATA_MSTT_SP1_SRV.GMSMTToInitMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSMTSet" Role="FromRole_GMSMTToInitMT"/>
+                    <End EntitySet="GMSInitMTSet" Role="ToRole_GMSMTToInitMT"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSMTToCnccMTSet" Association="ZODATA_MSTT_SP1_SRV.GMSMTToCnccMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSMTSet" Role="FromRole_GMSMTToCnccMT"/>
+                    <End EntitySet="GMSCnccMTSet" Role="ToRole_GMSMTToCnccMT"/>
+                </AssociationSet>
+                <AssociationSet Name="PRHeaderToPrListSet" Association="ZODATA_MSTT_SP1_SRV.PRHeaderToPrList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="PRHeaderSet" Role="FromRole_PRHeaderToPrList"/>
+                    <End EntitySet="PRListSet" Role="ToRole_PRHeaderToPrList"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSMTToCddp2MTSet" Association="ZODATA_MSTT_SP1_SRV.GMSMTToCddp2MT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSMTSet" Role="FromRole_GMSMTToCddp2MT"/>
+                    <End EntitySet="GMSCddp2MTSet" Role="ToRole_GMSMTToCddp2MT"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSInitDataToMTSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitDataToMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitDataSet" Role="FromRole_GMSInitDataToMT"/>
+                    <End EntitySet="GMSMTSet" Role="ToRole_GMSInitDataToMT"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSMTToHdMTSet" Association="ZODATA_MSTT_SP1_SRV.GMSMTToHdMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSMTSet" Role="FromRole_GMSMTToHdMT"/>
+                    <End EntitySet="GMSHdMTSet" Role="ToRole_GMSMTToHdMT"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSInitDataToTemplateListSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitDataToTemplateList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitDataSet" Role="FromRole_GMSInitDataToTemplateList"/>
+                    <End EntitySet="GMSTemplateListSet" Role="ToRole_GMSInitDataToTemplateList"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSTlineHeaderToTlineSet" Association="ZODATA_MSTT_SP1_SRV.GMSTlineHeaderToTline" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSTlineHeaderSet" Role="FromRole_GMSTlineHeaderToTline"/>
+                    <End EntitySet="GMSTlineSet" Role="ToRole_GMSTlineHeaderToTline"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSInitDataToPRSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitDataToPR" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitDataSet" Role="FromRole_GMSInitDataToPR"/>
+                    <End EntitySet="GMSPRSet" Role="ToRole_GMSInitDataToPR"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSInitDataToTlineSet" Association="ZODATA_MSTT_SP1_SRV.GMSInitDataToTline" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSInitDataSet" Role="FromRole_GMSInitDataToTline"/>
+                    <End EntitySet="GMSTlineSet" Role="ToRole_GMSInitDataToTline"/>
+                </AssociationSet>
+                <AssociationSet Name="GMSMTToCddpMTSet" Association="ZODATA_MSTT_SP1_SRV.GMSMTToCddpMT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GMSMTSet" Role="FromRole_GMSMTToCddpMT"/>
+                    <End EntitySet="GMSCddpMTSet" Role="ToRole_GMSMTToCddpMT"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZODATA_MSTT_SP1_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZODATA_MSTT_SP1_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

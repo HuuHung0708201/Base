@@ -1,0 +1,56 @@
+<core:FragmentDefinition
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+    xmlns:u="sap.m.upload"
+>
+    <Panel class="contentPanel">
+        <MessageStrip
+            class="sapUiSmallMarginBottom"
+            text="Mã gói mua sắm: {GoiMS>/HEADER/Magms}"
+            showIcon="true"
+        />
+        <u:UploadSet
+            id="gmsUploadSet"
+            items="{GoiMS/ATTACHMENTS}"
+            mode="None"
+            uploadEnabled="{= ${GoiMS>/HEADER/Magms}!==''}"
+            beforeItemAdded="onBeforeItemAdded"
+        >
+            <u:toolbar>
+                <OverflowToolbar>
+                    <Title text="{i18n>fileTemplate}" />
+                    <ToolbarSpacer />
+                </OverflowToolbar>
+            </u:toolbar>
+            <u:items>
+                <u:UploadSetItem
+                    fileName="{GoiMS>Filename}"
+                    mediaType="{GoiMS>Filename}"
+                    removePressed="onItemDeleted"
+                    visibleEdit="false"
+                    enabledEdit="false"
+                    openPressed="onOpenPressed"
+                    url="{GoiMS>Filename}"
+                >
+                    <u:attributes>
+                        <ObjectAttribute
+                            title="Người tạo"
+                            text="{GoiMS>CreateBy}"
+                            active="false"
+                        />
+                        <ObjectAttribute
+                            title="Ngày tạo"
+                            text="{GoiMS>CreateDate} {GoiMS>CreateTime}"
+                            active="false"
+                        />
+                    </u:attributes>
+                </u:UploadSetItem>
+            </u:items>
+        </u:UploadSet>
+    </Panel>
+</core:FragmentDefinition>

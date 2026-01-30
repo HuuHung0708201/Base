@@ -1,0 +1,390 @@
+<mvc:View
+    controllerName="com.sphinxjsc.sp1.controller.Main"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    height="100%"
+    xmlns:core="sap.ui.core"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:u="sap.ui.unified"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:sap.ui.fl="sap.ui.fl"
+    xmlns:sap.ui.dt="sap.ui.dt"
+>
+    <f:DynamicPage
+        id="page"
+        preserveHeaderStateOnScroll="true"
+        fitContent="true"
+    >
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        id="filterBar"
+                        persistencyKey="prTable"
+                        useToolbar="false"
+                        search="onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad="onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                name="FormDate"
+                                label="{i18n>startDate}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        id="FormDate"
+                                        name="FormDate"
+                                        valueFormat="yyyyMMdd"
+                                        displayFormat="dd/MM/yyyy"
+                                        change=".onFieldChange"
+                                        placeholder="Chọn ngày bắt đầu"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="ToDate"
+                                label="{i18n>endDate}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        id="ToDate"
+                                        name="ToDate"
+                                        valueFormat="yyyyMMdd"
+                                        displayFormat="dd/MM/yyyy"
+                                        change=".onFieldChange"
+                                        placeholder="Chọn ngày kết thúc"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="MaGMS"
+                                label="Mã gói mua sắm"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="MaGMS"
+                                        name="MaGMS"
+                                        showSuggestion="false"
+                                        showValueHelp="false"
+                                        change=".onFieldChange"
+                                        placeholder="Nhập mã gói mua sắm"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="MaPr"
+                                label="{i18n>maPr}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="PRCode"
+                                        name="PRCode"
+                                        showSuggestion="false"
+                                        showValueHelp="false"
+                                        change=".onFieldChange"
+                                        placeholder="Nhập mã PR"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="GiaiDoan"
+                                label="{i18n>purcharsingGroup}"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiInput
+                                        id="Ekgrp"
+                                        name="Ekgrp"
+                                        showSuggestion="false"
+                                        showValueHelp="false"
+                                        change=".onFieldChange"
+                                        placeholder="Nhập Purcharsing Group"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <table:TreeTable
+                id="prTable"
+                rows="{path:'PRList>/catalog',parameters:{arrayNames:['categories']}}"
+                selectionMode="MultiToggle"
+                enableSelectAll="false"
+                enableBusyIndicator="true"
+                columnFreeze="onColumnMove"
+                sort="onSort"
+                columnMove="onColumnMove"
+                rowSelectionChange="onRowSelectionChange"
+                rowActionCount="1"
+                rowsUpdated="onRowsUpdated"
+                sap.ui.fl:flexibility="sap/m/flexibility/EngineFlex"
+            >
+                <table:extension>
+                    <OverflowToolbar class="sapMTBHeader-CTX">
+                        <Title
+                            text="{i18n>listPr}"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            icon="sap-icon://collapse-group"
+                            tooltip="Collapse"
+                            press=".onCollapseAll"
+                        />
+                        <Button
+                            icon="sap-icon://expand-group"
+                            tooltip="Expand"
+                            press=".onExpandAll"
+                        />
+                        <Button
+                            id="btnCreate"
+                            icon="sap-icon://add"
+                            text="{i18n>taoGoiMuaSam}"
+                            type="Emphasized"
+                            press=".onOpenDialogNewPurchase"
+                        />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:dependents>
+                    <columnmenu:Menu id="menu">
+                        <columnmenu:items>
+                            <columnmenu:ActionItem
+                                icon="sap-icon://sort"
+                                label="Sort"
+                                press="onColumnHeaderItemPress"
+                            />
+                            <columnmenu:ActionItem
+                                icon="sap-icon://table-column"
+                                label="Columns"
+                                press="onColumnHeaderItemPress"
+                            />
+                        </columnmenu:items>
+                    </columnmenu:Menu>
+                </table:dependents>
+                <table:noData>
+                    <IllustratedMessage
+                        enableVerticalResponsiveness="true"
+                        title="No results found"
+                        description="Try changing your search criteria."
+                    />
+                </table:noData>
+                <table:columns>
+                    <table:Column
+                        id="MaPR"
+                        sortProperty="MaPR"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="12rem"
+                    >
+                        <Label text="{i18n>maPr}" />
+                        <table:template>
+                            <Text text="{PRList>BanfnText}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="ReleaseDate"
+                        sortProperty="ReleaseDate"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label text="{i18n>dateRelease}" />
+                        <table:template>
+                            <Text
+                                text="{path:'PRList>Erdat',formatter:'.formatter.formatDate'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="MaGoiMuaSam"
+                        sortProperty="MaGoiMuaSam"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label text="{i18n>maGoiMuaSam}" />
+                        <table:template>
+                            <Link
+                                text="{PRList>Magms}"
+                                press=".onOpenGMSDetail"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="HangHoa"
+                        sortProperty="HangHoa"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="12rem"
+                    >
+                        <Label text="{i18n>hangHoa}" />
+                        <table:template>
+                            <Text text="{PRList>Txz01}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="PRType"
+                        sortProperty="PRType"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="6rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>loaiPr}" />
+                        <table:template>
+                            <Text text="{PRList>Bsart}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="6rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>soLuong}" />
+                        <table:template>
+                            <Text
+                                text="{path:'PRList>Menge', formatter:'.fomarquantity'}"
+                                wrapping="false"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="6rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>donVi}" />
+                        <table:template>
+                            <Text text="{PRList>Meins}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>purcharsingGroup}" />
+                        <table:template>
+                            <Text text="{PRList>Ekgrp}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NhomHangHoa"
+                        sortProperty="NhomHangHoa"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="8rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>nhomHangHoa}" />
+                        <table:template>
+                            <Text text="{PRList>Wgbez}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NgayMoBaoGia"
+                        sortProperty="NgayMoBaoGia"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>ngayMoBaoGia}" />
+                        <table:template>
+                            <Text
+                                text="{path:'PRList>StartDate' ,formatter:'.formatter.formatDate'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="NgayDongBaoGia"
+                        sortProperty="NgayDongBaoGia"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>ngayDongBaoGia}" />
+                        <table:template>
+                            <Text
+                                text="{path:'PRList>EndDate', formatter:'.formatter.formatDate'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        id="Status"
+                        sortProperty="Status"
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                        hAlign="Center"
+                    >
+                        <Label text="{i18n>status}" />
+                        <table:template>
+                            <ObjectStatus
+                                inverted="true"
+                                text="{parts:[{path:'PRList>Status'},{value:'TTGMS'}], formatter:'.getStatusText'}"
+                                state="{
+                                path:'PRList>Status',formatter:'.getState'}"
+                                icon="{parts:['PRList>Status']}, formatter:'.getIconStatus'"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        headerMenu="menu"
+                        resizable="true"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label text="{i18n>giaiDoan}" />
+                        <table:template>
+                            <ObjectStatus
+                                inverted="true"
+                                text="{parts:[{path:'PRList>Substatus'},{value:'TTSUB'}], formatter:'.getStatusText'}"
+                                state="{
+                                path:'PRList>Substatus',formatter:'.getState'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:TreeTable>
+        </f:content>
+    </f:DynamicPage>
+    <OverflowToolbar>
+        <Button text="err" />
+    </OverflowToolbar>
+</mvc:View>
