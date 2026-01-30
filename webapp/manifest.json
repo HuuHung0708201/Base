@@ -16,7 +16,7 @@
       "toolsId": "07e8f8da-fa2b-4d51-a48f-9c4ae2eecb72"
     },
     "dataSources": {
-      "mainService": {
+      "PR": {
         "uri": "/sap/opu/odata/sap/ZODATA_MSTT_SP1_SRV/",
         "type": "OData",
         "settings": {
@@ -70,9 +70,12 @@
         }
       },
       "": {
-        "dataSource": "mainService",
+        "dataSource": "PR",
         "preload": true,
-        "settings": {}
+        "settings": {
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "Inline"
+        }
       }
     },
     "resources": {
