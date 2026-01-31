@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZODATA_MSTT_SP3_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="FileNCCBGList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Mancc"/>
+                    <PropertyRef Name="ObjectKey"/>
+                    <PropertyRef Name="Wiid"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Mancc" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Mã nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ObjectKey" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="GUID 16" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="FolderType" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Loại hồ sơ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Filename" Type="Edm.String" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mimetype" Type="Edm.String" sap:unicode="false" sap:label="Attac.MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.String" sap:unicode="false" sap:label="Ngày tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateTime" Type="Edm.String" sap:unicode="false" sap:label="Giờ tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Người tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="FileNCCBG" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Mancc"/>
+                    <PropertyRef Name="ObjectKey"/>
+                    <PropertyRef Name="Wiid"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Mancc" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Mã nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ObjectKey" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="GUID 16" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Filename" Type="Edm.String" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Content" Type="Edm.Binary" sap:unicode="false" sap:label="Attach. Contents" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mimetype" Type="Edm.String" sap:unicode="false" sap:label="Attac.MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSHeaderDT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Tengms" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Tên gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Ngày tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Người tạo" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="StartTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Giờ bắt đầu báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="StartDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Ngày bắt đầu báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="EndTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Giờ đóng báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="EndDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Ngày đóng báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Gói mua sắm status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Substatus" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Sub status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PrQuantity" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="So luong PR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CancelText" Type="Edm.String" sap:unicode="false" sap:label="CANCEL_TEXT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangeText" Type="Edm.String" sap:unicode="false" sap:label="CHANGE_TEXT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Htms" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Hình thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hscg" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Hình thức mở hồ sơ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ptms" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Phương thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wiid" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Step" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FolderType" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Loại hồ sơ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Manhomcv" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Mã nhóm công việc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ChamDiem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mancc"/>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Manhomtc"/>
+                    <PropertyRef Name="Wiid"/>
+                </Key>
+                <Property Name="Mancc" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Mã nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Manhomtc" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Mã nhóm tiêu chí" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Nhomtc" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Nhóm tiêu chí" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FolderType" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Loại hồ sơ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Matieuchi" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Mã tiêu chí" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TieuchiH" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Tiêu chí Header" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tieuchi" Type="Edm.String" sap:unicode="false" sap:label="TIEUCHI" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ycchitiet1" Type="Edm.String" sap:unicode="false" sap:label="YCCHITIET1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ycchitiet2" Type="Edm.String" sap:unicode="false" sap:label="YCCHITIET2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Yctoithieu" Type="Edm.String" sap:unicode="false" sap:label="YCTOITHIEU" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cancuchamdiem" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Căn cứ chấm điểm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cosochamdiem" Type="Edm.String" sap:unicode="false" sap:label="COSOCHAMDIEM" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tytrong" Type="Edm.String" sap:unicode="false" sap:label="Tỷ trọng" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Nguoicham" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Người chấm điểm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiemNcc" Type="Edm.String" sap:unicode="false" sap:label="Chấm điểm nhà cc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiemTxt" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Pass/Fail" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ghichu" Type="Edm.String" sap:unicode="false" sap:label="GHICHU" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NccComment" Type="Edm.String" sap:unicode="false" sap:label="NCC_COMMENT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="NCCSum" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Mancc"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mancc" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Mã nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Tenncc" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Tên nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiemTxt" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Pass/Fail" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiemTc" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Điểm tài chính" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DiemPtc" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Điểm phi tài chính" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Tong" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Tổng điểm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NccStatus" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Trạng thái báo giá" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Diachincc" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Địa chỉ nhà cung cấp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="YcBaogia" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Yêu cầu báo giá lại" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CheckChamDiem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                    <PropertyRef Name="Wiid"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="IsOk" Type="Edm.Boolean" sap:unicode="false" sap:label="Is Ok" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsSend" Type="Edm.Boolean" sap:unicode="false" sap:label="Is Send" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CheckCKMoHSCG" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="IsCkDone" Type="Edm.Boolean" sap:unicode="false" sap:label="Is Ck Done" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="MoHSCG" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Wiid" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Htms" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hscg" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Field name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserCheck" Type="Edm.String" sap:unicode="false" sap:label="USER_CHECK" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GMSList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Wiid" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Work Item ID" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Tengms" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Tên GMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="EndDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="GMS Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Substatus" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="GMS Substatus" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="CreateBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Htms" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Hình thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hscg" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Hình thức mở HSCG" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ptms" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Phương thức mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PheduyetChamdiem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Magms"/>
+                </Key>
+                <Property Name="Magms" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mã gói mua sắm" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="PheduyetCD" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Phê duyệt CD" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZODATA_MSTT_SP3_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="FileNCCBGListSet" EntityType="ZODATA_MSTT_SP3_SRV.FileNCCBGList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="FileNCCBGSet" EntityType="ZODATA_MSTT_SP3_SRV.FileNCCBG" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSHeaderDTSet" EntityType="ZODATA_MSTT_SP3_SRV.GMSHeaderDT" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ChamDiemSet" EntityType="ZODATA_MSTT_SP3_SRV.ChamDiem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="NCCSumSet" EntityType="ZODATA_MSTT_SP3_SRV.NCCSum" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="CheckChamDiemSet" EntityType="ZODATA_MSTT_SP3_SRV.CheckChamDiem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CheckCKMoHSCGSet" EntityType="ZODATA_MSTT_SP3_SRV.CheckCKMoHSCG" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MoHSCGSet" EntityType="ZODATA_MSTT_SP3_SRV.MoHSCG" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GMSListSet" EntityType="ZODATA_MSTT_SP3_SRV.GMSList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PheduyetChamdiemSet" EntityType="ZODATA_MSTT_SP3_SRV.PheduyetChamdiem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZODATA_MSTT_SP3_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZODATA_MSTT_SP3_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
